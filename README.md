@@ -94,7 +94,7 @@ python run.py download-weights
 
 ## Pre-trained checkpoint
 
-Our submitted FluxAudio-S checkpoint is published as a GitHub Release artifact: see the [`v1.0-icme2026` release](https://github.com/yonghyunk1m/TTM-HumanPref/releases/tag/v1.0-icme2026). `python run.py download-weights` (or `bash scripts/download_weights.sh`) fetches it automatically and verifies its SHA-256.
+Our submitted FluxAudio-S checkpoint is published as a GitHub Release artifact: see the [`v1.0-icme2026` release](https://github.com/yonghyunk1m/TTM-HumanPref/releases/tag/v1.0-icme2026). `python run.py download-weights` (or `bash scripts/download_weights.sh`) fetches it automatically and verifies its SHA-256. The same file is mirrored on Hugging Face at [`yonghyunk1m/TTM-HumanPref`](https://huggingface.co/yonghyunk1m/TTM-HumanPref).
 
 | File | Size | Role |
 |---|---|---|
