@@ -88,18 +88,23 @@ cp -r /tmp/icme-overlay/run.py /tmp/icme-overlay/config /tmp/icme-overlay/script
 # 3. Print the trainable / total / frozen parameter counts.
 python run.py params
 
-# 4. Download submission checkpoints (see "Pre-trained checkpoints" below).
+# 4. Download the submission checkpoint (see "Pre-trained checkpoint" below).
+python run.py download-weights
 ```
 
-## Pre-trained checkpoints
+## Pre-trained checkpoint
 
-The submitted FluxAudio-S checkpoints (Sub. 1, Sub. 2) and the TuneJury reward model are published as **GitHub Release artifacts**: see the [Releases page](https://github.com/yonghyunk1m/TTM-HumanPref/releases).
+Our submitted FluxAudio-S checkpoint is published as a GitHub Release artifact: see the [`v1.0-icme2026` release](https://github.com/yonghyunk1m/TTM-HumanPref/releases/tag/v1.0-icme2026). `python run.py download-weights` (or `bash scripts/download_weights.sh`) fetches it automatically and verifies its SHA-256.
 
 | File | Size | Role |
 |---|---|---|
-| `sub1_seed42_fluxaudio_s.pt` | ~ 460 MB | Submitted Hybrid checkpoint (seed 42) |
-| `sub2_seed55_fluxaudio_s.pt` | ~ 460 MB | Submitted Hybrid checkpoint (seed 55) |
-| `tunejury_reward.pt` | ~ 10 MB | TuneJury MLP head over LAION-CLAP + MERT (challenge-submission version) |
+| `gclef_crpoA_fluxaudio_s.pt` | 483 MB | Final CRPO-A checkpoint (FluxAudio-S, ~120 M parameters), used for both submissions |
+
+Submissions 1 and 2 come from **the same checkpoint** with different generation seeds: `python run.py reproduce --seed 42` gives Sub. 1 and `--seed 55` gives Sub. 2.
+
+SHA-256: `0cfb8295fbd695a99c7a2599363a465fdc28a94f39c8d43faf7487461e5e15f2`
+
+The checkpoint weights are released under **CC BY-NC 4.0** (see [License](#license)). The reward model is not needed for inference or for the training scripts in this repository, which read precomputed reward scores. The released TuneJury reward lives in the [TuneJury repository](https://github.com/yonghyunk1m/TuneJury).
 
 The LAION-CLAP-Music encoder and BigVGAN 44.1 kHz vocoder used for inference are third-party assets. Please download them via the upstream baseline's `download_weights` helper.
 
@@ -135,7 +140,7 @@ See `python run.py --help` for sub-commands (`params`, `infer`, `postproc`, `eva
 
 ## TuneJury preference reward
 
-TuneJury is a small (~2.8 M trainable) MLP head over frozen LAION-CLAP + MERT-v1-330M encoders, trained on ~22 K human preference pairs pooled from Music Arena, MusicPrefs, AIME, and SongEval. Full architecture, training data, and ablations are described in the companion preprint ([TuneJury, arXiv:2606.17006](https://arxiv.org/abs/2606.17006), [code](https://github.com/yonghyunk1m/TuneJury)). The reward checkpoint used at challenge-submission time is the one published with this repository's release. The full released model (the bench-clean checkpoint behind all paper numbers) lives in the [TuneJury repository](https://github.com/yonghyunk1m/TuneJury).
+TuneJury is a small (~2.8 M trainable) MLP head over frozen LAION-CLAP + MERT-v1-330M encoders, trained on human preference pairs pooled from Music Arena, MusicPrefs, AIME, and SongEval (17.6 K training pairs in the released bench-clean model). Full architecture, training data, and ablations are described in the companion preprint ([TuneJury, arXiv:2606.17006](https://arxiv.org/abs/2606.17006), [code](https://github.com/yonghyunk1m/TuneJury)). The full released model (the bench-clean checkpoint behind all paper numbers) lives in the [TuneJury repository](https://github.com/yonghyunk1m/TuneJury).
 
 ## Citation
 
@@ -159,4 +164,5 @@ This work builds on the official ATTM Grand Challenge baseline ([Hsieh et al., 2
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+- **Code**: MIT. See [LICENSE](LICENSE).
+- **Model weights** (release artifact `gclef_crpoA_fluxaudio_s.pt`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [LICENSE-WEIGHTS](LICENSE-WEIGHTS).

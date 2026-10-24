@@ -121,7 +121,7 @@ def _require_inference_weights(checkpoint: str) -> None:
             REPO_ROOT / "weights/empty_string_clap_c.pth",
         "LAION CLAP music_speech (HuggingFace AndreasXi/MeanAudio)":
             REPO_ROOT / "weights/music_speech_audioset_epoch_15_esc_89.98.pt",
-        "Submission checkpoint (Google Drive)":
+        "Submission checkpoint (GitHub Release v1.0-icme2026)":
             REPO_ROOT / checkpoint,
     }
     missing = [(label, path) for label, path in required.items() if not path.exists()]

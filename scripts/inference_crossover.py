@@ -9,7 +9,7 @@ ablation studies that mix two checkpoints across the denoising trajectory.
 Example (single-checkpoint, submitted pipeline):
   CUDA_VISIBLE_DEVICES=0 python scripts/inference_crossover.py \\
       --slot1_variant fluxaudio_score_s_v2_44k \\
-      --slot1_weights weights/sub1_seed42_fluxaudio_s.pt \\
+      --slot1_weights exps/CRPO_A_FTexpert_CLAP/CRPO_A_FTexpert_CLAP_last.pth \\
       --prompts_csv data/sdd100_prompts.csv \\
       --score1 5.0 \\
       --cfg_mode constant --cfg_hi 4.0 \\

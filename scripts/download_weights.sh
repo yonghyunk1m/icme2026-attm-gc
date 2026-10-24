@@ -4,7 +4,7 @@
 # 1. Baseline weights (VAE, empty-string embeddings, vocoder) from HuggingFace
 #    AndreasXi/MeanAudio  -> ./weights/
 # 2. The 44 kHz VAE (v1-44.pth) from the MMAudio GitHub release  -> ./weights/
-# 3. The submission checkpoint (CRPO-A, ~460 MB) from this repository's
+# 3. The submission checkpoint (CRPO-A, 483 MB, CC BY-NC 4.0) from this repository's
 #    GitHub Releases page  ->
 #    ./exps/CRPO_A_FTexpert_CLAP/CRPO_A_FTexpert_CLAP_last.pth
 #
@@ -23,7 +23,9 @@ HF_REPO="${HF_REPO:-AndreasXi/MeanAudio}"
 
 # Submission checkpoint: published as a GitHub Release artefact on this repo.
 # Override CKPT_URL to point at a specific release tag if you want a non-latest version.
-CKPT_URL="${CKPT_URL:-https://github.com/yonghyunk1m/ttm-humanpref/releases/latest/download/sub1_seed42_fluxaudio_s.pt}"
+CKPT_URL="${CKPT_URL:-https://github.com/yonghyunk1m/ttm-humanpref/releases/download/v1.0-icme2026/gclef_crpoA_fluxaudio_s.pt}"
+
+CKPT_SHA256="${CKPT_SHA256:-0cfb8295fbd695a99c7a2599363a465fdc28a94f39c8d43faf7487461e5e15f2}"
 
 FORCE="${FORCE:-0}"
 
@@ -66,7 +68,7 @@ else
 fi
 
 echo
-echo "==> Step 3/3: submission checkpoint (~460 MB) from this repo's GitHub Releases"
+echo "==> Step 3/3: submission checkpoint (483 MB) from this repo's GitHub Releases"
 CKPT="exps/CRPO_A_FTexpert_CLAP/CRPO_A_FTexpert_CLAP_last.pth"
 mkdir -p "$(dirname "$CKPT")"
 if [ -f "$CKPT" ] && [ "$FORCE" != "1" ]; then
@@ -74,6 +76,10 @@ if [ -f "$CKPT" ] && [ "$FORCE" != "1" ]; then
 else
     curl -L --fail --progress-bar "$CKPT_URL" -o "$CKPT" \
         || { echo "[download] failed to fetch checkpoint from $CKPT_URL"; exit 1; }
+    got="$(sha256sum "$CKPT" | awk '{print $1}')"
+    if [ "$got" != "$CKPT_SHA256" ]; then
+        echo "[download] SHA-256 mismatch for $CKPT (got $got, expected $CKPT_SHA256)"; exit 1
+    fi
 fi
 
 echo
